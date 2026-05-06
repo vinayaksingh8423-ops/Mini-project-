@@ -1,0 +1,47 @@
+// Word Encryption through ASCII in SciLab
+clc;
+clear;
+
+// Menu
+disp("===== WORD ENCRYPTION TOOL =====");
+disp("1. Encrypt a Word");
+disp("2. Decrypt ASCII Code");
+
+choice = input("Enter your choice (1 or 2): ");
+
+// -------- ENCRYPTION --------
+if choice == 1 then
+    word = input("Enter the word to encrypt: ", "s");
+    
+    ascii_values = ascii(word); // Convert full string at once
+    encrypted = "";
+    
+    for i = 1:length(ascii_values)
+        shifted_val = ascii_values(i) + 3;
+        encrypted = encrypted + string(shifted_val) + " ";
+    end
+    
+    disp("Encrypted ASCII Code:");
+    disp(encrypted);
+
+// -------- DECRYPTION --------
+elseif choice == 2 then
+    code = input("Enter ASCII values (space separated): ", "s");
+    
+    values = strsplit(code, " ");
+    decrypted = "";
+    
+    for i = 1:length(values)
+        if values(i) <> "" then
+            num = evstr(values(i));
+            original = num - 3;
+            decrypted = decrypted + ascii(original);
+        end
+    end
+    
+    disp("Decrypted Word:");
+    disp(decrypted);
+
+else
+    disp("Invalid Choice!");
+end
